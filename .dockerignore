@@ -1,0 +1,22 @@
+# Keep secrets, local envs, and build junk out of the image.
+.env
+.env.*
+!.env.example
+.git
+.venv
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.log
+
+# Frontend ships to Vercel, not Fly.
+frontend
+Doc
+Data
+scripts
+
+# Test code and raw HTML cache are not needed at runtime.
+backend/tests
+corpus/raw/_html
