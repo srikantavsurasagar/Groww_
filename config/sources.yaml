@@ -1,0 +1,30 @@
+# HDFC Mutual Fund FAQ Assistant — approved source allowlist.
+# Only these five public pages may be fetched, indexed, or cited.
+# Do not follow or add internal links discovered on these pages.
+amc: HDFC Mutual Fund
+sources:
+  - id: amc-overview
+    category: AMC
+    scheme_name: HDFC Mutual Fund
+    title: "AMC overview — HDFC Mutual Fund"
+    url: "https://groww.in/mutual-funds/amc/hdfc-mutual-funds"
+  - id: hdfc-large-cap
+    category: Large Cap
+    scheme_name: HDFC Large Cap Fund Direct Growth
+    title: "HDFC Large Cap Fund Direct Growth"
+    url: "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"
+  - id: hdfc-flexi-cap
+    category: Flexi Cap
+    scheme_name: HDFC Flexi Cap Direct Plan Growth
+    title: "HDFC Flexi Cap Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"
+  - id: hdfc-elss
+    category: ELSS
+    scheme_name: HDFC ELSS Tax Saver Fund Direct Plan Growth
+    title: "HDFC ELSS Tax Saver Fund Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth"
+  - id: hdfc-mid-cap
+    category: Mid Cap
+    scheme_name: HDFC Mid Cap Fund Direct Growth
+    title: "HDFC Mid Cap Fund Direct Growth"
+    url: "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth"

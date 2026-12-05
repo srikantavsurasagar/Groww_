@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+httpx
+beautifulsoup4
+lxml
+sentence-transformers
+chromadb
+groq
+python-dotenv
+pyyaml
+pytest
+pytest-asyncio
+respx

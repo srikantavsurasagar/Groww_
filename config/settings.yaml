@@ -1,0 +1,44 @@
+app:
+  env: local
+  max_message_chars: 500
+  session_ttl_minutes: 30
+  rate_limit_per_minute: 20
+  log_level: INFO
+  frontend_origin: http://localhost:5173
+
+ingest:
+  timeout_seconds: 20
+  min_content_chars: 1500
+  user_agent: "GrowAppRAGDemo/0.1 (local demo)"
+  fetch_mode: http   # http | browser (render-only fallback)
+
+chunking:
+  max_chunk_tokens: 800
+  min_chunk_tokens: 80
+  overlap_tokens: 100
+  keep_tables_intact: true
+
+embedding:
+  model: all-MiniLM-L6-v2
+  batch_size: 64
+  backend: auto          # auto | sentence-transformers | hash
+  dim: 384
+  device: cpu
+
+retrieval:
+  top_k_query: 8
+  top_k_context: 5
+  min_score: 0.25
+  min_cosine: 0.35
+  scheme_boost: 0.15
+  fact_type_boost: 0.10
+  lexical_boost: 0.05
+  vector_store: auto     # auto | chroma | local
+
+generation:
+  model: qwen/qwen3.8-27b   # verify actual Groq model ID before relying on live LLM
+  temperature: 0.1
+  max_tokens: 220
+  timeout_seconds: 12
+  provider: auto         # auto | groq | extractive
+  max_context_chars: 6000
