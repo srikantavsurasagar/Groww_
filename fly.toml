@@ -1,32 +1,34 @@
-# Fly.io app config for the FAQ API. Deploy with: fly deploy
-# Change `app` to a globally unique name and set FRONTEND_ORIGIN to your Vercel URL.
+# fly.toml app configuration file generated for growwa on 2026-12-05T18:45:28Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
 
-app = "groww-mf-faq-api"
-primary_region = "sin"
+app = 'growwa'
+primary_region = 'sin'
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
 [env]
-  APP_ENV = "production"
-  LLM_MODEL = "qwen/qwen3.8-27b"
-  FRONTEND_ORIGIN = "https://your-app.vercel.app"
-  LOG_LEVEL = "INFO"
+  APP_ENV = 'production'
+  FRONTEND_ORIGIN = 'https://your-app.vercel.app'
+  LLM_MODEL = 'qwen/qwen3.8-27b'
+  LOG_LEVEL = 'INFO'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "off"
+  auto_stop_machines = 'off'
   auto_start_machines = true
   min_machines_running = 1
 
   [[http_service.checks]]
-    interval = "30s"
-    timeout = "5s"
-    grace_period = "90s"
-    method = "GET"
-    path = "/api/health"
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '1m30s'
+    method = 'GET'
+    path = '/api/health'
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "2gb"
+  size = 'shared-cpu-1x'
+  memory = '2gb'
