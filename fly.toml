@@ -11,7 +11,7 @@ primary_region = 'sin'
 
 [env]
   APP_ENV = 'production'
-  FRONTEND_ORIGIN = 'https://your-app.vercel.app'
+  FRONTEND_ORIGIN = 'https://frontend-mu-beryl-36.vercel.app'
   LLM_MODEL = 'qwen/qwen3.8-27b'
   LOG_LEVEL = 'INFO'
 
