@@ -17,6 +17,9 @@ Doc
 Data
 scripts
 
-# Test code and raw HTML cache are not needed at runtime.
+# Test code is not needed at runtime.
 backend/tests
-corpus/raw/_html
+
+# The corpus is built inside the image from the approved pages, never copied from
+# a local machine (local artifacts could be stale or missing).
+corpus

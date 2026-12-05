@@ -16,10 +16,17 @@ RUN pip install torch --index-url https://download.pytorch.org/whl/cpu \
 
 COPY config ./config
 COPY backend ./backend
-COPY corpus ./corpus
 
 # Bake the embedding model into the image so the first request doesn't download it.
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
+
+# Build the corpus from the approved Groww pages. The corpus is git-ignored, so it
+# must be generated here; a failed fetch fails the build instead of shipping an empty app.
+RUN mkdir -p corpus \
+    && python -m backend.app.cli.ingest load \
+    && python -m backend.app.cli.ingest chunk \
+    && python -m backend.app.cli.ingest embed \
+    && python -m backend.app.cli.ingest index
 
 RUN useradd --create-home app && chown -R app:app /app
 USER app
